@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AcademyPilot AI">
+  <rect width="64" height="64" rx="16" fill="#087f5b"/>
+  <path d="M12 25.5 32 17l20 8.5L32 34 12 25.5Z" fill="#ffffff"/>
+  <path d="M20 30.5V39c0 3.6 5.4 6.5 12 6.5S44 42.6 44 39v-8.5l-12 5.1-12-5.1Z" fill="#d8f3e5"/>
+  <circle cx="50" cy="28" r="2.4" fill="#d8f3e5"/>
+  <path d="M50 30v7" stroke="#d8f3e5" stroke-width="2" stroke-linecap="round"/>
+</svg>
