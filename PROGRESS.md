@@ -13,6 +13,7 @@ Last updated: December 2, 2026
 - Fixed follow-up "Scheduled" totals to exclude enrolled and closed inquiries.
 - Hardened clipboard copying with a visible fallback message.
 - Documented local storage, template fallback, optional OpenAI use, and the Supabase-ready-but-not-connected state.
+- Initialized Git, staged only source and documentation files, and pushed the initial commit (`694c44d`) to `origin/main` at https://github.com/Ub207/academy-pilot-ai.
 
 ## Verification executed
 
@@ -34,10 +35,10 @@ Last updated: December 2, 2026
 
 ## Remaining
 
-- Obtain approval before pushing to GitHub.
 - Obtain approval before public Vercel deployment.
+- Add the public deployment URL to submission notes after deployment.
 - Optional future work: authenticated Supabase data adapter, live tenant isolation, and email/WhatsApp integrations.
 
 ## Blockers
 
-- None for the local build or Vercel deployment. GitHub push and public deployment are intentionally awaiting user approval.
+- None for the local build or Vercel deployment. Public Vercel deployment is intentionally awaiting user approval.
