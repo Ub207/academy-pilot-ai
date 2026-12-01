@@ -1,5 +1,11 @@
 # Deployment
 
+## Live demo
+
+https://academy-pilot-ai.vercel.app
+
+The production demo is deployed on Vercel's free plan from the `main` branch. It requires no Supabase, OpenAI, or other environment variables.
+
 ## Local
 
 ```powershell
@@ -21,6 +27,8 @@ npm.cmd run start
 The production build was verified on December 2, 2026 with Next.js 15.5.29. The `/` page is statically prerendered and `/api/reply` is a server-side route.
 
 ## Vercel
+
+The repository is already connected to the `academy-pilot-ai` Vercel project with the **Next.js** framework preset, repository root `.`, and production branch `main`. To reproduce the setup:
 
 1. Push this repository to GitHub: https://github.com/Ub207/academy-pilot-ai
 2. In Vercel, choose **Add New → Project** and import the repository.

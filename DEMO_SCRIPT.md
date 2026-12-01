@@ -1,5 +1,7 @@
 # 90-second demo script
 
+Live demo: https://academy-pilot-ai.vercel.app
+
 **0–12 seconds — The problem**  
 “Small academies receive inquiries in many places. The hard part is remembering who needs a reply, when a trial is happening, and what the family asked about.”
 

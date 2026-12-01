@@ -1,6 +1,7 @@
 # Ship Anything Hackathon — AcademyPilot AI
 
-Repository: [github.com/Ub207/academy-pilot-ai](https://github.com/Ub207/academy-pilot-ai)
+Repository: [github.com/Ub207/academy-pilot-ai](https://github.com/Ub207/academy-pilot-ai)  
+Live demo: [academy-pilot-ai.vercel.app](https://academy-pilot-ai.vercel.app)
 
 ## Problem
 
@@ -31,18 +32,23 @@ Next.js App Router, React, TypeScript, Tailwind CSS, Lucide, Zod, optional serve
 
 ## How to run the demo
 
+Open the live demo at https://academy-pilot-ai.vercel.app and choose **Open demo**. No credentials are required. Leads and settings are stored in the browser.
+
+For local development:
+
 ```powershell
 npm.cmd install
 npm.cmd run dev
 ```
 
-Open http://localhost:3000 and choose **Open demo**. No credentials are required. Leads and settings are stored in the browser.
+Open http://localhost:3000 and choose **Open demo**.
 
 ## Verification
 
 - TypeScript, ESLint, and production build pass.
 - Production server smoke test passes for `/` and `/api/reply`.
 - Headless browser workflow test passes across landing, dashboard, inquiry CRUD, search/filter, follow-up, trial, settings, persistence, and mobile navigation.
+- The live Vercel deployment passed 13/13 browser checks, returned HTTP 200 for `/`, and returned Template Mode from `/api/reply`.
 
 ## Innovation and business model
 
@@ -50,4 +56,4 @@ The product focuses on the operational gap between an inquiry and a class: usefu
 
 ## Limitations
 
-Local browser storage is for demos only. Authentication, live Supabase persistence, tenant isolation in the running application, email/WhatsApp integrations, billing, and automated message sending are not implemented. Supabase migration policies are prepared but not applied or independently security-tested. AI mode requires a valid provider key and available model. The public deployment URL will be added after deployment approval.
+Local browser storage is for demos only. Authentication, live Supabase persistence, tenant isolation in the running application, email/WhatsApp integrations, billing, and automated message sending are not implemented. Supabase migration policies are prepared but not applied or independently security-tested. AI mode requires a valid provider key and available model. The live demo is deployed on Vercel's free plan.

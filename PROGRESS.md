@@ -14,6 +14,7 @@ Last updated: December 2, 2026
 - Hardened clipboard copying with a visible fallback message.
 - Documented local storage, template fallback, optional OpenAI use, and the Supabase-ready-but-not-connected state.
 - Initialized Git, staged only source and documentation files, and pushed the initial commit (`694c44d`) to `origin/main` at https://github.com/Ub207/academy-pilot-ai.
+- Deployed the existing MVP to Vercel's free plan at https://academy-pilot-ai.vercel.app using the Next.js preset, repository root `.`, and `main` production branch, with no environment variables.
 
 ## Verification executed
 
@@ -32,13 +33,14 @@ Last updated: December 2, 2026
   - Academy settings persistence
   - Mobile navigation and horizontal-overflow check
   - Browser console error check
+- Live Vercel smoke test — `/` returned HTTP 200; `/api/reply` returned HTTP 200 in Template Mode.
+- Live Vercel browser test — 13/13 checks passed, including dashboard, inquiry add/edit, search, filtering, persistence, follow-ups, trials, settings, mobile navigation, and console errors.
 
 ## Remaining
 
-- Obtain approval before public Vercel deployment.
-- Add the public deployment URL to submission notes after deployment.
+- Live URL recorded in `README.md`, `DEPLOYMENT.md`, `HACKATHON_SUBMISSION.md`, and `DEMO_SCRIPT.md`.
 - Optional future work: authenticated Supabase data adapter, live tenant isolation, and email/WhatsApp integrations.
 
 ## Blockers
 
-- None for the local build or Vercel deployment. Public Vercel deployment is intentionally awaiting user approval.
+- None for the deployed demo. Supabase integration is intentionally on hold pending approval.

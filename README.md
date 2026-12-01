@@ -2,7 +2,8 @@
 
 AcademyPilot AI is a local-first inquiry and follow-up workspace for online academies, tutors, Quran academies, and education businesses. It helps staff organize inquiries, draft personalized replies, schedule follow-ups and trial classes, and track enrollment. It does not automatically generate customers or send messages.
 
-Repository: [github.com/Ub207/academy-pilot-ai](https://github.com/Ub207/academy-pilot-ai)
+Repository: [github.com/Ub207/academy-pilot-ai](https://github.com/Ub207/academy-pilot-ai)  
+Live demo: [academy-pilot-ai.vercel.app](https://academy-pilot-ai.vercel.app)
 
 ## Start the local demo
 
