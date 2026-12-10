@@ -1,5 +1,6 @@
 node_modules/
 .next/
+.next-dev/
 out/
 coverage/
 .env*
@@ -8,7 +9,10 @@ npm-debug.log*
 .npm-cache/
 *.tsbuildinfo
 verification-*/
+backups/
 .vercel/
 .DS_Store
 Thumbs.db
 codex-test.txt
+supabase/.temp/
+supabase/.branches/
