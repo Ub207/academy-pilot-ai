@@ -1,3 +1,5 @@
+> Current public release is the browser-local demo at https://academy-pilot-ai.vercel.app. Supabase schema exists, but connected authentication and persistence have not been verified or deployed. Submission has not been confirmed.
+
 # Ship Anything Hackathon — AcademyPilot AI
 
 Repository: [github.com/Ub207/academy-pilot-ai](https://github.com/Ub207/academy-pilot-ai)  
@@ -17,7 +19,7 @@ Online academies, Quran academies, independent tutors, and education businesses.
 
 ## Technology
 
-Next.js App Router, React, TypeScript, Tailwind CSS, Lucide, Zod, optional server-side OpenAI integration, and a Supabase-ready Postgres schema with owner-scoped RLS policies.
+Next.js App Router, React, TypeScript, Tailwind CSS, Lucide and Zod. The public release uses browser-local Demo Mode and template replies. Supabase schema migrations are applied, but connected authentication, persistence and isolation are not verified or deployed.
 
 ## Working features
 
@@ -28,6 +30,7 @@ Next.js App Router, React, TypeScript, Tailwind CSS, Lucide, Zod, optional serve
 - Editable reply drafts for six common scenarios; Template Mode works without credentials and is not mislabeled as AI.
 - Optional server-side AI drafting with validated inputs; no automatic message sending.
 - Academy profile, courses, price details, language, tone, trial duration, and time zone settings.
+- Connected Mode is under development and is not part of the verified public demo.
 - Mobile navigation and responsive layouts.
 
 ## How to run the demo
@@ -49,6 +52,8 @@ Open http://localhost:3000 and choose **Open demo**.
 - Production server smoke test passes for `/` and `/api/reply`.
 - Headless browser workflow test passes across landing, dashboard, inquiry CRUD, search/filter, follow-up, trial, settings, persistence, and mobile navigation.
 - The live Vercel deployment passed 13/13 browser checks, returned HTTP 200 for `/`, and returned Template Mode from `/api/reply`.
+- The integration branch passed TypeScript, ESLint, production build, and 12/12 local browser checks covering demo CRUD, persistence, template drafts, auth pages, signed-out Connected Mode redirect, mobile overflow, and console errors.
+- Authenticated database persistence and cross-account isolation have not yet been verified.
 
 ## Innovation and business model
 
@@ -56,4 +61,4 @@ The product focuses on the operational gap between an inquiry and a class: usefu
 
 ## Limitations
 
-Local browser storage is for demos only. Authentication, live Supabase persistence, tenant isolation in the running application, email/WhatsApp integrations, billing, and automated message sending are not implemented. Supabase migration policies are prepared but not applied or independently security-tested. AI mode requires a valid provider key and available model. The live demo is deployed on Vercel's free plan.
+The live demo uses local browser storage and has no accounts, backup, or tenant isolation. Authentication and Supabase persistence are implemented on the integration branch but the remote migration has not been applied, deployed, or independently security-tested yet. Cross-account isolation must be verified after the migration. Email/WhatsApp integrations, billing, and automated message sending are not implemented. AI mode requires a valid provider key and available model; when AI is enabled, drafting requires a signed-in Connected Mode user. The live demo is deployed on Vercel's free plan.

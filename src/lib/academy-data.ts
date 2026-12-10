@@ -151,14 +151,33 @@ function dateTimeInput(value: string | null, timezone: string) {
   if (!value) return '';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '';
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: timezone || 'UTC', year: 'numeric', month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: timezone || 'UTC', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+    }).formatToParts(date).reduce<Record<string, string>>((out, part) => {
+      out[part.type] = part.value;
+      return out;
+    }, {});
+    return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
+  } catch {
+    return '';
+  }
+}
+
+function timeZoneOffsetMs(timezone: string, date: Date) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
   }).formatToParts(date).reduce<Record<string, string>>((out, part) => {
     out[part.type] = part.value;
     return out;
   }, {});
-  return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
+  const asUtc = Date.UTC(
+    Number(parts.year), Number(parts.month) - 1, Number(parts.day),
+    Number(parts.hour), Number(parts.minute), Number(parts.second),
+  );
+  return asUtc - date.getTime();
 }
 
 function mapLead(row: LeadRow, timezone: string): Lead {
@@ -188,10 +207,22 @@ function followUpIso(value: string) {
   return Number.isNaN(date.getTime()) ? null : date.toISOString();
 }
 
-function trialIso(value: string) {
-  if (!value) return null;
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+function trialIso(value: string, timezone: string) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(value);
+  if (!match) return null;
+  const [, year, month, day, hour, minute, second] = match;
+  const utcGuess = Date.UTC(Number(year), Number(month) - 1, Number(day), Number(hour), Number(minute), Number(second || 0));
+  if (Number.isNaN(utcGuess)) return null;
+  try {
+    const offset = timeZoneOffsetMs(timezone || 'UTC', new Date(utcGuess));
+    const firstGuess = utcGuess - offset;
+    const refinedOffset = timeZoneOffsetMs(timezone || 'UTC', new Date(firstGuess));
+    const resolved = refinedOffset === offset ? firstGuess : utcGuess - refinedOffset;
+    const date = new Date(resolved);
+    return Number.isNaN(date.getTime()) ? null : date.toISOString();
+  } catch {
+    return null;
+  }
 }
 
 function leadRecord(academyId: string, lead: Partial<Lead>) {
@@ -266,13 +297,13 @@ async function ensureAcademy(client: SupabaseClient, userId: string) {
   return academyId;
 }
 
-async function saveInquiry(client: SupabaseClient, academyId: string, leadId: string, creating: boolean, lead: Partial<Lead>) {
+async function saveInquiry(client: SupabaseClient, academyId: string, leadId: string, creating: boolean, lead: Partial<Lead>, timezone: string) {
   const { data, error } = await client.rpc('save_academy_inquiry', {
     target_academy: academyId,
     target_lead: leadId,
     creating,
     details: leadRecord(academyId, lead),
-    trial_start: trialIso(lead.trialDate || ''),
+    trial_start: trialIso(lead.trialDate || '', timezone),
     trial_state: lead.trialStatus || 'Scheduled',
   }).single<{ id: string; created_at: string }>();
   if (error || !data) throw new Error('Could not save the inquiry and trial.');
@@ -316,8 +347,8 @@ export async function fetchAcademyWorkspace(client: SupabaseClient, userId: stri
   };
 }
 
-export async function createLeadRecord(client: SupabaseClient, academyId: string, lead: Partial<Lead>): Promise<Lead> {
-  const created = await saveInquiry(client, academyId, lead.id || crypto.randomUUID(), true, lead);
+export async function createLeadRecord(client: SupabaseClient, academyId: string, lead: Partial<Lead>, timezone = 'UTC'): Promise<Lead> {
+  const created = await saveInquiry(client, academyId, lead.id || crypto.randomUUID(), true, lead, timezone);
 
   return {
     id: created.id,
@@ -343,8 +374,9 @@ export async function updateLeadRecord(
   leadId: string,
   academyId: string,
   lead: Partial<Lead>,
+  timezone = 'UTC',
 ) {
-  await saveInquiry(client, academyId, leadId, false, lead);
+  await saveInquiry(client, academyId, leadId, false, lead, timezone);
 }
 
 export async function deleteLeadRecord(client: SupabaseClient, leadId: string) {
